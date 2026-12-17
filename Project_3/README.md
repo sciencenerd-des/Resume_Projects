@@ -85,7 +85,9 @@ This is by design and ensures the system continues to work in Python 3.9 environ
 
 ```bash
 cd Project_3
-pip install -r requirements.txt
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
 ### 2. Configure Environment
