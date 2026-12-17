@@ -2,7 +2,7 @@ import pandas as pd
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-RAW_DIR = BASE_DIR / 'Project_1'
+RAW_DIR = BASE_DIR
 PROCESSED_DIR = BASE_DIR / 'processed'
 PROCESSED_DIR.mkdir(exist_ok=True)
 

@@ -1,0 +1,2 @@
+# Optional: rebuild Project 1 data from its tracked source CSVs.
+pandas>=2.2,<3

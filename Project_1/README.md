@@ -93,13 +93,13 @@ src/
 
 ### Prerequisites
 
-- [Bun](https://bun.sh/) >= 1.0
+- [Bun](https://bun.sh/) 1.3+
 
 ### Installation
 
 ```bash
-# Install dependencies
-bun install
+# From Project_1/, install the locked dependencies
+bun install --frozen-lockfile
 
 # Start development server
 bun run dev

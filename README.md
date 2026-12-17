@@ -3,25 +3,33 @@
 This repo now ships a portfolio-ready React/Tailwind/shadcn UI that mirrors the Power BI spec for Project 1 (funnel, retention, CAC/LTV, and India market segmentation). All numbers in the UI are generated from the processed CSVs so stakeholders can audit the same pipeline described in `project_constitution.md`.
 
 ## Quick Start
-1. **Refresh fact/dim tables** (idempotent)
-   ```bash
-   python3 scripts/prepare_data.py
-   ```
-2. **Generate the UI data payload** (aggregations + cohort matrix)
-   ```bash
-   python3 scripts/build_dashboard_data.py
-   ```
-   This writes `src/data/dashboard-data.json` which the React app imports via `src/data/index.ts`.
-3. **Run the site** (Bun runtime already configured)
-   ```bash
-   bun run dev
-   ```
-   The dashboard lives at http://localhost:3000 (or Bun’s printed port) and uses HMR for rapid iteration.
-4. **Production build**
-   ```bash
-   bun run build
-   ```
-   Outputs land in `dist/` as a static bundle that can be hosted on any CDN.
+
+The dashboard uses the committed data snapshot; you do not need Python to start it.
+
+```bash
+cd Project_1
+bun install --frozen-lockfile
+bun run dev
+```
+
+Open http://localhost:3000, or the URL printed by Bun. Run `bun run build`
+from `Project_1` to write the static bundle to `Project_1/dist/`. The Bun server
+provides the API routes; static hosting uses the bundled dashboard snapshot.
+
+To regenerate the data in a clean checkout, run these from `Project_1`:
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/prepare_data.py
+python scripts/build_dashboard_data.py
+```
+
+The preparation step rewrites tables under `processed/`, including default
+synthetic CAC values. If you're testing custom CAC assumptions, edit
+`processed/assumed_channel_costs.csv` after preparation and before building
+the dashboard payload. Neither command writes to the raw source CSVs.
 
 ## API Endpoints & Data Service
 - `GET /api/dashboard` – Streams the aggregated `src/data/dashboard-data.json` payload used by the React app. The client falls back to the bundled snapshot if the request fails.
@@ -43,7 +51,7 @@ This repo now ships a portfolio-ready React/Tailwind/shadcn UI that mirrors the 
 - `powerbi/*` – Original data-model + DAX references retained for stakeholders that still want the Power BI artifact.
 
 ## Assumptions & Notes
-- CAC values remain synthetic. Adjust `processed/assumed_channel_costs.csv` and rerun both scripts before presenting externally.
+- CAC values remain synthetic. Adjust `processed/assumed_channel_costs.csv` and rerun `scripts/build_dashboard_data.py` before presenting externally.
 - Device mapping (0=Desktop, 1=Mobile, 2=Tablet) and anonymized `location_id` labels are still placeholders; update `processed/dim_device.csv` / `processed/dim_location.csv` if better metadata arrives.
 - Cohorts are anchored to first visit month to capture acquisition → activation lag.
 - Phone usage data stays disconnected—it powers Page 5 visuals but is not joined to ecommerce tables.

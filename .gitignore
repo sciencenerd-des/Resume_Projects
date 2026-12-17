@@ -1,0 +1,10 @@
+# Installed dependencies and local Python environments are recreated from manifests.
+node_modules
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+/Project_3/venv312/
+
+# Accidental pip stdout redirection from an unquoted version constraint.
+/Project_3/=0.6.0
