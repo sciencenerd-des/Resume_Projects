@@ -175,7 +175,7 @@ After fixing, verify with:
 - [Slack Socket Mode Guide](https://api.slack.com/apis/connections/socket)
 - [Slack Events API](https://api.slack.com/events-api)
 - `Project_3/diagnose_slack.sh` - Diagnostic script
-- `thoughts/shared/plans/2025-12-22-slack-csv-workflow-verification.md` - Full verification plan
+- `docs/dev-notes/thoughts/shared/plans/2025-12-22-slack-csv-workflow-verification.md` - Full verification plan
 
 ## Key Learnings
 
